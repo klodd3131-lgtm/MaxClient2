@@ -13,12 +13,11 @@ public final class MaxClient implements ClientModInitializer {
     public void onInitializeClient() {
         HudElementRegistry.addLast(HUD_ID, (context, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
-            if (client.player == null || client.options.hudHidden) {
-                return;
-            }
 
-            context.drawText(client.textRenderer, Text.literal("MaxClient | 1.21.11"), 8, 8, 0xFFFFFF, true);
-            context.drawText(client.textRenderer, Text.literal("HUD active"), 8, 20, 0x55FF55, true);
+            // Draw even on the title screen and when the vanilla HUD is hidden,
+            // so the user can confirm that the mod is loaded.
+            context.drawText(client.textRenderer, Text.literal("MaxClient | 1.21.11"), 12, 12, 0xFFFFFF, true);
+            context.drawText(client.textRenderer, Text.literal("HUD active"), 12, 26, 0x55FF55, true);
         });
     }
 }
